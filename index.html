@@ -108,12 +108,38 @@
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
     #help { padding: 0; width: 28px; min-width: 28px; }
     #help b { background: none; width: auto; height: auto; font-size: 12.5px; }
+    [data-color="yellow"] { --acc: #ffd23f; --acc2: #ffd23f; --ink: #1f1600; }
+    [data-color="orange"] { --acc: #ffa94d; --acc2: #ffa94d; --ink: #1f0c00; }
+    [data-color="red"]    { --acc: #ff6b6b; --acc2: #ff6b6b; --ink: #1f0508; }
+    [data-color="green"]  { --acc: #2ee6a6; --acc2: #2ee6a6; --ink: #0b1a10; }
+    [data-color="blue"]   { --acc: #4cc3ff; --acc2: #4cc3ff; --ink: #06131f; }
+    [data-color="pink"]   { --acc: #ff86c8; --acc2: #ff86c8; --ink: #1f0612; }
+    [data-color="purple"] { --acc: #c08bff; --acc2: #c08bff; --ink: #12081f; }
+    [data-theme="grey"][data-color="yellow"] { --acc: #ffdc66; --acc2: #ffdc66; }
+    [data-theme="grey"][data-color="orange"] { --acc: #ffbd73; --acc2: #ffbd73; }
+    [data-theme="grey"][data-color="red"]    { --acc: #ff8f8f; --acc2: #ff8f8f; }
+    [data-theme="grey"][data-color="green"]  { --acc: #5ff0bd; --acc2: #5ff0bd; }
+    [data-theme="grey"][data-color="blue"]   { --acc: #7fd4ff; --acc2: #7fd4ff; }
+    [data-theme="grey"][data-color="pink"]   { --acc: #ffa6d6; --acc2: #ffa6d6; }
+    [data-theme="grey"][data-color="purple"] { --acc: #d4adff; --acc2: #d4adff; }
+    .colors { position: relative; }
+    #colorBtn { width: 30px; height: 28px; border-radius: 9px; border: 1px solid var(--edge); background: var(--well); display: grid; place-items: center; padding: 0; }
+    #colorBtn i, .sw { width: 14px; height: 14px; border-radius: 50%; background: var(--acc); display: block; box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); }
+    #colorBtn.open { border-color: var(--acc); }
+    .menu { position: absolute; z-index: 30; top: calc(100% + 6px); right: 0; width: 150px; padding: 5px; background: var(--panel2); border: 1px solid var(--edge); border-radius: 12px; box-shadow: 0 16px 40px rgba(0,0,0,.45); display: flex; flex-direction: column; }
+    .menu[hidden] { display: none; }
+    .menu button { display: flex; align-items: center; gap: 9px; border: 0; background: none; padding: 5px 8px; border-radius: 7px; font-weight: 700; font-size: 12px; text-align: left; }
+    .menu button:hover { background: var(--well); }
+    .menu button span { flex: 1; }
+    .menu button svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; visibility: hidden; }
+    .menu button.on svg { visibility: visible; }
   </style>
 </head>
 <body>
   <header>
     <h1>Strummer <small id="ver"></small></h1>
     <button id="help"></button>
+    <div class="colors"><button id="colorBtn" aria-haspopup="true"><i></i></button><div class="menu" id="colorMenu" hidden></div></div>
     <div class="theme">
       <button data-t="dark" id="tDark"><svg viewBox="0 0 16 16"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z" fill="currentColor"/></svg></button>
       <button data-t="grey" id="tGrey"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/></svg></button>
@@ -181,6 +207,7 @@
     <div class="status" id="status" role="status"></div>
   </main>
   <script src="vendor/luna.global.js"></script>
+  <script src="closeout.js"></script>
   <script src="copy.js"></script>
   <script src="winfit.js"></script>
   <script src="tour.js"></script>

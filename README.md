@@ -5,8 +5,7 @@ ruler, and Strummer writes it with real strum timing: speed, direction, softer u
 human feel. Next-chord suggestions in your key build the progression for you.
 
 <p>
-  <img src="docs/screenshot-dark.png" alt="Strummer, dark theme" width="300">
-  <img src="docs/screenshot-grey.png" alt="Strummer, grey theme" width="300">
+  <img src="docs/screenshot.png" alt="Strummer" width="600">
 </p>
 
 ## Features
